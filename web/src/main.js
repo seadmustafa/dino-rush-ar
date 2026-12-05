@@ -312,7 +312,8 @@ async function startPreview() {
 
   app.mode = 'PREVIEW';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Automated tests render in software: keep them light.
+  renderer.setPixelRatio(navigator.webdriver ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xbfd0d8);
   scene.fog = new THREE.Fog(0xbfd0d8, 30, 120);

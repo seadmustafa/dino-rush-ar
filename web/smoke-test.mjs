@@ -21,13 +21,14 @@ let step = 0;
 const ok = (msg) => console.log(`✔ ${++step}. ${msg}`);
 
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
     // The AR engine logs device warnings on desktop; only app errors fail the test.
     if (m.type() === 'error' && !/8th ?wall|xr8|xr\.js|favicon/i.test(m.text())) errors.push(`console: ${m.text()}`);
   });
-  const shot = (name) => page.screenshot({ path: join(OUT, `${name}.png`) });
+  // CI renders WebGL in software (SwiftShader), so frames are slow: allow generous screenshot time.
+  const shot = (name) => page.screenshot({ path: join(OUT, `${name}.png`), timeout: 120_000 });
   const phase = () => page.evaluate(() => window.__dino.app.phase);
 
   await page.goto(url);
