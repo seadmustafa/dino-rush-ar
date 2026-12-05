@@ -6,6 +6,9 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+      - 'tools/quicklook/**'
+      - '.github/workflows/ios-quicklook.yml'
+      - '.github/release-notes-ios.md'
   workflow_dispatch:
 
 permissions:

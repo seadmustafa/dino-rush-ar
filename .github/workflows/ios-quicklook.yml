@@ -1,0 +1,66 @@
+name: iOS AR Quick Look
+
+# Converts the dinosaur model into USDZ files that open in AR on iPhone and iPad
+# (Files, Safari, Messages, Mail), with no app and no App Store.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/src/main/assets/models/**'
+      - 'tools/quicklook/**'
+      - '.github/workflows/ios-quicklook.yml'
+      - '.github/release-notes-ios.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  usdz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/quicklook/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install converter
+        working-directory: tools/quicklook
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Convert GLB → USDZ (XL · Indoor · Toy)
+        working-directory: tools/quicklook
+        run: npm run convert
+
+      - name: Validate USDZ files
+        run: |
+          pip install --quiet usd-core
+          python tools/quicklook/validate.py
+
+      - name: Read app version
+        id: meta
+        run: echo "version=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DinoRush-iOS-QuickLook
+          path: dist/quicklook/*.usdz
+
+      - name: Publish iPhone release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-v${{ steps.meta.outputs.version }}-build.${{ github.run_number }}
+          name: Dino Rush AR for iPhone v${{ steps.meta.outputs.version }} · build ${{ github.run_number }}
+          body_path: .github/release-notes-ios.md
+          make_latest: false
+          files: dist/quicklook/*.usdz

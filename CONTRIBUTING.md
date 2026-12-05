@@ -46,3 +46,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Budget: **≤ 150k triangles** and **≤ 2048 px** textures.
 - Orientation: feet at `y = 0`, facing **−Z**. Otherwise update `DinoController.MODEL_HEIGHT` and the heading math.
 - Only add assets whose license allows redistribution.
+- Changing `dino.glb` triggers **both** pipelines: the APK and the iPhone USDZ files. Check `python tools/quicklook/validate.py` passes locally.

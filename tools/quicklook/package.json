@@ -1,0 +1,14 @@
+{
+  "name": "dino-rush-quicklook",
+  "private": true,
+  "type": "module",
+  "description": "Converts the Dino Rush GLB into USDZ files for iOS AR Quick Look",
+  "scripts": {
+    "convert": "node convert.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "playwright": "^1.48.0",
+    "three": "^0.170.0"
+  }
+}

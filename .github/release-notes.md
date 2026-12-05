@@ -11,3 +11,6 @@
 **poster.jpg** is the scan target. Print it on A4 or show it on another screen, then choose *Scan a poster* in the app.
 
 See the [README](https://github.com/seadmustafa/dino-rush-ar#readme) for controls and troubleshooting, and the [CHANGELOG](https://github.com/seadmustafa/dino-rush-ar/blob/main/CHANGELOG.md) for what's new.
+
+### 🍏 On iPhone?
+Open the dinosaur in AR with no app at all. See the **iPhone releases**: https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true

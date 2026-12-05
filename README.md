@@ -9,12 +9,16 @@
 [![Filament](https://img.shields.io/badge/Renderer-Filament%20PBR-FF5A3C)](https://github.com/google/filament)
 [![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Gradle](https://img.shields.io/badge/Gradle-8.9%20·%20AGP%208.5-02303A?logo=gradle&logoColor=white)](https://gradle.org)
+[![iOS AR Quick Look](https://img.shields.io/badge/iOS-AR%20Quick%20Look%20·%20USDZ-000000?logo=apple&logoColor=white)](#-open-on-iphone-ar-quick-look)
+[![three.js](https://img.shields.io/badge/three.js-USDZ%20export-049EF4?logo=threedotjs&logoColor=white)](https://threejs.org)
+
 [![Build APK](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml)
+[![iOS AR Quick Look](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/ios-quicklook.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/ios-quicklook.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C6F24E)](LICENSE)
 
 **Scan a poster or point at the floor, and a T‑Rex bursts out of the ground, then runs, hops and roars around you in augmented reality.**
 
-[**⬇ Download the latest APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [Install guide](#-install-on-your-phone) · [How it works](#-how-it-works) · [Changelog](CHANGELOG.md)
+[**🤖 Android APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [**🍏 iPhone (AR Quick Look)**](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) · [Install guide](#-install-on-android) · [How it works](#-how-it-works) · [Changelog](CHANGELOG.md)
 
 <img src="docs/screenshots/flow.png" alt="The six screens of Dino Rush AR: welcome, scan poster, place on floor, reveal, live AR and share" width="100%">
 
@@ -24,11 +28,13 @@
 
 ## Contents
 
+- [Platforms](#-platforms)
 - [Features](#-features)
 - [Screens](#-screens)
 - [Technologies used](#-technologies-used)
 - [Requirements](#-requirements)
-- [Install on your phone](#-install-on-your-phone)
+- [Install on Android](#-install-on-android)
+- [Open on iPhone (AR Quick Look)](#-open-on-iphone-ar-quick-look)
 - [How to play](#-how-to-play)
 - [Build from source](#-build-from-source)
 - [How it works](#-how-it-works)
@@ -37,6 +43,22 @@
 - [Roadmap](#-roadmap)
 - [Contributing](#-contributing)
 - [Credits and license](#-credits-and-license)
+
+---
+
+## 📦 Platforms
+
+| | 🤖 **Android app** | 🍏 **iPhone / iPad: AR Quick Look** |
+|---|:---:|:---:|
+| How you get it | APK from [Releases](https://github.com/seadmustafa/dino-rush-ar/releases/latest) | `.usdz` files from [iOS releases](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) |
+| Install needed | Sideload APK | **None**: opens in Apple's built-in AR viewer |
+| Dinosaur sizes | XL · Indoor · Toy (switch live) | XL · Indoor · Toy (one file each) + pinch to resize |
+| Poster scanning | ✅ | — |
+| Burst-out reveal, running path, roar | ✅ | — |
+| Real-time shadows, room lighting | ✅ | ✅ |
+| People occlusion | ✅ depth-capable phones | ✅ A12 chip or newer |
+| Photo | ✅ | ✅ photo **and video** (built in) |
+| Built by | [`build-apk.yml`](.github/workflows/build-apk.yml) | [`ios-quicklook.yml`](.github/workflows/ios-quicklook.yml) |
 
 ---
 
@@ -88,6 +110,8 @@
 | Build | **Gradle 8.9**, Android Gradle Plugin 8.5.2, JDK 17 | |
 | CI/CD | **GitHub Actions** | Builds the APK on every push and publishes it as a GitHub Release |
 | Asset pipeline | `gltf-transform` (weld + simplify) | Cut the model from 500k to 150k triangles (26 MB to 16 MB) |
+| iOS export | **three.js `USDZExporter`** in headless **Chromium** (Playwright) | Converts the same GLB into Apple USDZ files for AR Quick Look |
+| iOS validation | **Pixar USD** (`usd-core`) | Checks packaging rules, real-world scale and grounding before publishing |
 
 ---
 
@@ -105,6 +129,14 @@
 | Optional: a **depth-capable phone** | Enables occlusion (real objects and people hide the dinosaur). Works without it too. |
 | Optional: the **poster** | [`poster.jpg`](app/src/main/assets/poster.jpg). Print it on A4 or show it on another screen. |
 
+### To open on iPhone or iPad
+
+| Requirement | Details |
+|---|---|
+| **iOS / iPadOS 13 or newer** | Any iPhone or iPad with an A9 chip or later (iPhone 6s and newer) |
+| **Safari, Files, Messages or Mail** | Built-in. Nothing to install. |
+| Optional: an **A12 chip or newer** | People occlusion (iPhone XS / XR and later, including iPhone 15) |
+
 ### To build from source
 
 | Requirement | Version |
@@ -117,7 +149,7 @@
 
 ---
 
-## 📲 Install on your phone
+## 📲 Install on Android
 
 1. **Download the APK on your phone.**
    Open [**Releases**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) in your phone's browser and tap **`DinoRushAR.apk`**.
@@ -128,6 +160,25 @@
 5. **Get the poster (optional).** Download `poster.jpg` from the same release and print it on A4 or open it on a laptop or tablet screen.
 
 > **Updating:** each new release installs over the old one. Just download and install the newer APK.
+
+---
+
+## 🍏 Open on iPhone (AR Quick Look)
+
+No App Store, no TestFlight, no app. iOS opens `.usdz` files in its built-in AR viewer.
+
+1. **On your iPhone, open the [iPhone releases](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) in Safari** *(sign in to GitHub first if the repo is private)*.
+2. **Pick a size** and tap it, then choose **Download**:
+   - `DinoRush-Indoor.usdz`: 1.6 m tall, for rooms
+   - `DinoRush-XL.usdz`: 5 m tall, for parks and open spaces
+   - `DinoRush-Toy.usdz`: 30 cm tall, for desks
+3. **Open it:** tap the **⬇ Downloads** icon in Safari's address bar (or **Files › Downloads**) and tap the file.
+4. **Tap AR** at the top and move the phone slowly until the dinosaur lands on the floor.
+5. **Play:** drag to move it, use two fingers to rotate, pinch to resize (double-tap goes back to real size).
+6. **Capture:** tap the white button for a photo, or press and hold it for a video.
+
+> 💡 Send the `.usdz` by **AirDrop**, **Messages** or **Mail** and it opens in AR straight from there too.
+> This version shows the model only. The burst-out reveal, running and roaring are in the Android app, and a native iOS version is on the [roadmap](#-roadmap).
 
 ---
 
@@ -165,6 +216,15 @@ gradle :app:assembleDebug          # Gradle 8.9 + JDK 17 + Android SDK 34
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+**iPhone files (USDZ)**
+The [**iOS AR Quick Look**](.github/workflows/ios-quicklook.yml) workflow runs whenever the model or the converter changes (or on demand from the Actions tab). It publishes a separate release `ios-vX.Y.Z-build.N`, so the APK stays the "latest" release. To build the files locally (Node 22 + Python 3):
+```bash
+cd tools/quicklook
+npm ci && npx playwright install chromium
+npm run convert                         # → dist/quicklook/DinoRush-{XL,Indoor,Toy}.usdz
+pip install usd-core && python validate.py
+```
+
 ---
 
 ## 🔬 How it works
@@ -191,6 +251,22 @@ flowchart LR
 | **Weight and motion** | The model has no skeleton, so `DinoController` animates it procedurally: an ease-out-back burst with shake, hop height and lean scaled to body size, smooth heading turns and a breathing idle. |
 | **Sound and touch** | Footstep thump and haptic pulse on every landing, with volume and pitch based on distance and size. |
 
+### CI/CD pipelines
+
+```mermaid
+flowchart LR
+    M[(dino.glb<br/>150k tris)] --> A[build-apk.yml]
+    M --> I[ios-quicklook.yml]
+    A -->|Gradle · AGP · Kotlin| APK[DinoRushAR.apk<br/>release v1.0.0-build.N]
+    I -->|simplify 50% · three.js USDZExporter<br/>in headless Chromium| U[XL / Indoor / Toy .usdz]
+    U -->|Pixar USD checks:<br/>packaging · scale · grounding| R[release ios-v1.0.0-build.N]
+```
+
+| Pipeline | Runs when | Output |
+|---|---|---|
+| **Build APK** | Code or app assets change on `main` (docs-only changes skipped) | `DinoRushAR.apk` + `poster.jpg`, marked as the latest release |
+| **iOS AR Quick Look** | The model, the converter or its workflow changes, or run manually | Three validated `.usdz` files in an `ios-…` release |
+
 ### Model orientation and scale
 The GLB stands **0.836 m** tall with its feet at `y = 0` and its front facing **−Z**. Sizes are applied as `scale = targetHeight / 0.836`, and heading is `atan2(-dx, -dz)`.
 
@@ -200,7 +276,10 @@ The GLB stands **0.836 m** tall with its feet at `y = 0` and its front facing **
 
 ```
 dino-rush-ar/
-├── .github/workflows/build-apk.yml   # CI: build APK → GitHub Release
+├── .github/
+│   ├── workflows/build-apk.yml       # CI: build APK → GitHub Release
+│   ├── workflows/ios-quicklook.yml   # CI: GLB → USDZ → iPhone release
+│   └── ISSUE_TEMPLATE/ · PULL_REQUEST_TEMPLATE.md · release notes
 ├── app/
 │   ├── build.gradle.kts              # SDK levels, Compose, SceneView dependency
 │   └── src/main/
@@ -219,7 +298,11 @@ dino-rush-ar/
 │           ├── PhotoCapture.kt       # PixelCopy → gallery
 │           ├── ShareScreen.kt        # result + share sheet
 │           └── Theme.kt              # colors, stroke icons
-├── docs/screenshots/                 # README images
+├── tools/quicklook/                  # GLB → USDZ converter for iPhone
+│   ├── convert.mjs                   # Node + Playwright driver (simplify, export 3 sizes)
+│   ├── convert.html                  # three.js USDZExporter page (runs in Chromium)
+│   └── validate.py                   # Pixar USD checks before publishing
+├── docs/                             # banner + README screenshots
 ├── build.gradle.kts · settings.gradle.kts · gradle.properties
 └── LICENSE
 ```
@@ -237,6 +320,9 @@ dino-rush-ar/
 | Poster isn't detected | Show the whole poster, avoid glare, keep it about 30 cm wide on screen, or switch to floor mode. |
 | The dinosaur is cut off | Use **Indoor** or **Toy**, or step back for **XL**. |
 | No occlusion | Your phone doesn't support the ARCore Depth API; everything else still works. |
+| **iPhone:** the file downloads but there's no **AR** button | Open it from Safari's Downloads list or the **Files** app, not from a third-party browser's in-app viewer. |
+| **iPhone:** the dinosaur is too big | You opened **XL**; pinch to shrink it, or use **Indoor** or **Toy**. |
+| **iPhone:** "Move iPhone to start" doesn't go away | Point at the floor in good light and move the phone slowly from side to side. |
 
 ---
 
@@ -247,7 +333,8 @@ dino-rush-ar/
 - [ ] Footprint decals and dust particles on footfalls
 - [ ] Camera-matched grain and motion blur post-processing
 - [ ] Multiple dinosaurs and species picker
-- [ ] iOS version (ARKit / RealityKit)
+- [x] iPhone / iPad viewing via AR Quick Look (USDZ pipeline)
+- [ ] Native iOS app with the full game (ARKit / RealityKit)
 - [ ] Release signing + Google Play listing
 
 ---

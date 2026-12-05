@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dino Rush · USDZ converter</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/tools/quicklook/node_modules/three/build/three.module.js",
+    "three/addons/": "/tools/quicklook/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
+
+// Height of the source model at scale 1 (feet at y = 0, front facing -Z).
+const MODEL_HEIGHT = 0.836;
+
+/**
+ * Loads the GLB and exports a USDZ scaled to `heightM` metres.
+ * Quick Look shows models at their authored size, so each size preset is its own file.
+ * Returns the file as base64 so the Node driver can write it to disk.
+ */
+window.convert = async (glbUrl, heightM, maxTextureSize = 1536) => {
+  const gltf = await new GLTFLoader().loadAsync(glbUrl);
+  const model = gltf.scene;
+  model.scale.setScalar(heightM / MODEL_HEIGHT);
+  model.rotation.y = Math.PI;           // turn the -Z front toward the viewer (+Z)
+  const root = new THREE.Group();
+  root.add(model);
+  root.updateMatrixWorld(true);
+
+  const data = await new USDZExporter().parseAsync(root, {
+    quickLookCompatible: true,
+    maxTextureSize,
+    ar: { anchoring: { type: 'plane' }, planeAnchoring: { alignment: 'horizontal' } },
+    includeAnchoringProperties: true
+  });
+
+  const bytes = new Uint8Array(data);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+};
+window.converterReady = true;
+</script>
+</body>
+</html>

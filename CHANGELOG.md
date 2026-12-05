@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **iPhone and iPad support via AR Quick Look:** three USDZ files (XL 5 m, Indoor 1.6 m, Toy 30 cm) that open in iOS's built-in AR viewer with no app to install.
+- `tools/quicklook`: GLB to USDZ converter (three.js `USDZExporter` in headless Chromium) with a 50 % mesh simplification for faster iPhone downloads.
+- `tools/quicklook/validate.py`: Pixar USD checks for USDZ packaging, Y-up metres, height and grounding.
+- New **iOS AR Quick Look** GitHub workflow that publishes `ios-vX.Y.Z-build.N` releases without replacing the APK as the latest release.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added
