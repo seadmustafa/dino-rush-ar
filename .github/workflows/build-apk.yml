@@ -33,7 +33,11 @@ jobs:
           gradle :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee build-log.txt
 
       - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk DinoRushAR.apk
+        id: meta
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DinoRushAR.apk
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -43,9 +47,10 @@ jobs:
       - name: Publish as a GitHub release (download straight from your phone)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Dino Rush AR — build ${{ github.run_number }}
-          body: Install DinoRushAR.apk on an ARCore-supported Android phone (Android 10+).
+          tag_name: v${{ steps.meta.outputs.version }}-build.${{ github.run_number }}
+          name: Dino Rush AR v${{ steps.meta.outputs.version }} · build ${{ github.run_number }}
+          body_path: .github/release-notes.md
+          make_latest: true
           files: |
             DinoRushAR.apk
             app/src/main/assets/poster.jpg

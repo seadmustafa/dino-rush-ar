@@ -1,0 +1,19 @@
+name: ✨ Feature request
+description: Suggest an idea to make the dinosaur better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      placeholder: e.g. Record a 15-second video for reels
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How should it work?
+  - type: textarea
+    id: extra
+    attributes:
+      label: References, sketches or examples

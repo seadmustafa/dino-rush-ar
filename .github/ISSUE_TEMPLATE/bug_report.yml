@@ -1,0 +1,54 @@
+name: 🐞 Bug report
+description: Something doesn't work or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! The more detail, the faster the fix.
+  - type: input
+    id: device
+    attributes:
+      label: Phone model and Android version
+      placeholder: e.g. Pixel 8, Android 15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App build
+      description: The release you installed, e.g. build-3
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Start mode
+      options: [Scan a poster, Place on floor]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Dinosaur size
+      options: [XL (5 m), Indoor (1.6 m), Toy (30 cm), Not relevant]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Choose ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or screen recording
+      description: Drag files here

@@ -1,8 +1,6 @@
 <div align="center">
 
-# 🦖 Dino Rush AR
-
-**Scan a poster or point at the floor, and a T‑Rex bursts out of the ground, then runs, hops and roars around you in augmented reality.**
+<img src="docs/banner.png" alt="Dino Rush AR: a T-Rex bursts out of your floor, then runs, hops and roars around you" width="100%">
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.20-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
@@ -14,7 +12,9 @@
 [![Build APK](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C6F24E)](LICENSE)
 
-[**⬇ Download the latest APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [Install guide](#-install-on-your-phone) · [How it works](#-how-it-works)
+**Scan a poster or point at the floor, and a T‑Rex bursts out of the ground, then runs, hops and roars around you in augmented reality.**
+
+[**⬇ Download the latest APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [Install guide](#-install-on-your-phone) · [How it works](#-how-it-works) · [Changelog](CHANGELOG.md)
 
 <img src="docs/screenshots/flow.png" alt="The six screens of Dino Rush AR: welcome, scan poster, place on floor, reveal, live AR and share" width="100%">
 
@@ -35,6 +35,7 @@
 - [Project structure](#-project-structure)
 - [Troubleshooting](#-troubleshooting)
 - [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
 - [Credits and license](#-credits-and-license)
 
 ---
@@ -248,6 +249,12 @@ dino-rush-ar/
 - [ ] Multiple dinosaurs and species picker
 - [ ] iOS version (ARKit / RealityKit)
 - [ ] Release signing + Google Play listing
+
+---
+
+## 🤝 Contributing
+
+Bug reports and ideas are welcome. Please use the [issue templates](https://github.com/seadmustafa/dino-rush-ar/issues/new/choose) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
