@@ -9,6 +9,8 @@ on:
       - 'tools/quicklook/**'
       - '.github/workflows/ios-quicklook.yml'
       - '.github/release-notes-ios.md'
+      - 'web/**'
+      - '.github/workflows/web-ar.yml'
   workflow_dispatch:
 
 permissions:

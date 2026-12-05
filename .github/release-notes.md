@@ -14,3 +14,6 @@ See the [README](https://github.com/seadmustafa/dino-rush-ar#readme) for control
 
 ### 🍏 On iPhone?
 Open the dinosaur in AR with no app at all. See the **iPhone releases**: https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true
+
+### 🌐 Play in your browser
+The full game (reveal, running, roar) also runs in **Safari on iPhone** and **Chrome on Android**, with nothing to install: https://seadmustafa.github.io/dino-rush-ar/

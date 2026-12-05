@@ -1,0 +1,73 @@
+name: Web AR (GitHub Pages)
+
+# Builds the browser version (iPhone Safari + Android Chrome), runs the
+# end-to-end smoke test in headless Chromium, then deploys to GitHub Pages.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'web/**'
+      - 'app/src/main/assets/**'
+      - 'app/src/main/res/raw/**'
+      - 'docs/banner.png'
+      - '.github/workflows/web-ar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Build site
+        working-directory: web
+        run: npm run build
+
+      - name: Smoke test (welcome → place → reveal → run → roar → photo)
+        working-directory: web
+        run: npm test
+
+      - name: Keep test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-ar-screenshots
+          path: dist/web-test/*.png
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

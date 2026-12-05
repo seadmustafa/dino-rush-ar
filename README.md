@@ -10,15 +10,18 @@
 [![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Gradle](https://img.shields.io/badge/Gradle-8.9%20·%20AGP%208.5-02303A?logo=gradle&logoColor=white)](https://gradle.org)
 [![iOS AR Quick Look](https://img.shields.io/badge/iOS-AR%20Quick%20Look%20·%20USDZ-000000?logo=apple&logoColor=white)](#-open-on-iphone-ar-quick-look)
-[![three.js](https://img.shields.io/badge/three.js-USDZ%20export-049EF4?logo=threedotjs&logoColor=white)](https://threejs.org)
+[![three.js](https://img.shields.io/badge/three.js-r170-049EF4?logo=threedotjs&logoColor=white)](https://threejs.org)
+[![8th Wall](https://img.shields.io/badge/Web%20AR-8th%20Wall%20engine-C6F24E)](https://8thwall.org)
+[![Play in browser](https://img.shields.io/badge/▶%20Play-in%20your%20browser-FF5A3C)](https://seadmustafa.github.io/dino-rush-ar/)
 
 [![Build APK](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml)
 [![iOS AR Quick Look](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/ios-quicklook.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/ios-quicklook.yml)
+[![Web AR](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/web-ar.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/web-ar.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C6F24E)](LICENSE)
 
 **Scan a poster or point at the floor, and a T‑Rex bursts out of the ground, then runs, hops and roars around you in augmented reality.**
 
-[**🤖 Android APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [**🍏 iPhone (AR Quick Look)**](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) · [Install guide](#-install-on-android) · [How it works](#-how-it-works) · [Changelog](CHANGELOG.md)
+[**▶ Play in your browser**](https://seadmustafa.github.io/dino-rush-ar/) · [**🤖 Android APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [**🍏 iPhone (AR Quick Look)**](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) · [Install guide](#-install-on-android) · [How it works](#-how-it-works) · [Changelog](CHANGELOG.md)
 
 <img src="docs/screenshots/flow.png" alt="The six screens of Dino Rush AR: welcome, scan poster, place on floor, reveal, live AR and share" width="100%">
 
@@ -34,6 +37,7 @@
 - [Technologies used](#-technologies-used)
 - [Requirements](#-requirements)
 - [Install on Android](#-install-on-android)
+- [Play in your browser (iPhone + Android)](#-play-in-your-browser-iphone--android)
 - [Open on iPhone (AR Quick Look)](#-open-on-iphone-ar-quick-look)
 - [How to play](#-how-to-play)
 - [Build from source](#-build-from-source)
@@ -48,17 +52,19 @@
 
 ## 📦 Platforms
 
-| | 🤖 **Android app** | 🍏 **iPhone / iPad: AR Quick Look** |
-|---|:---:|:---:|
-| How you get it | APK from [Releases](https://github.com/seadmustafa/dino-rush-ar/releases/latest) | `.usdz` files from [iOS releases](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) |
-| Install needed | Sideload APK | **None**: opens in Apple's built-in AR viewer |
-| Dinosaur sizes | XL · Indoor · Toy (switch live) | XL · Indoor · Toy (one file each) + pinch to resize |
-| Poster scanning | ✅ | — |
-| Burst-out reveal, running path, roar | ✅ | — |
-| Real-time shadows, room lighting | ✅ | ✅ |
-| People occlusion | ✅ depth-capable phones | ✅ A12 chip or newer |
-| Photo | ✅ | ✅ photo **and video** (built in) |
-| Built by | [`build-apk.yml`](.github/workflows/build-apk.yml) | [`ios-quicklook.yml`](.github/workflows/ios-quicklook.yml) |
+| | 🌐 **Web AR game** | 🤖 **Android app** | 🍏 **iPhone / iPad: AR Quick Look** |
+|---|:---:|:---:|:---:|
+| How you get it | Open **[the link](https://seadmustafa.github.io/dino-rush-ar/)** | APK from [Releases](https://github.com/seadmustafa/dino-rush-ar/releases/latest) | `.usdz` files from [iOS releases](https://github.com/seadmustafa/dino-rush-ar/releases?q=ios&expanded=true) |
+| Works on | iPhone (Safari) + Android (Chrome) | Android (ARCore phones) | iPhone / iPad |
+| Install needed | **None** | Sideload APK | **None** |
+| Burst-out reveal, running path, roar | ✅ | ✅ | — |
+| Dinosaur sizes | XL · Indoor · Toy (switch live) | XL · Indoor · Toy (switch live) | One file per size + pinch |
+| Poster scanning | — | ✅ | — |
+| Shadows · room lighting | ✅ soft shadow · brightness match | ✅ real-time · HDR | ✅ |
+| People occlusion | — | ✅ depth-capable phones | ✅ A12 chip or newer |
+| Photo / video | Photo + share | Photo + share | Photo **and video** (built in) |
+| Realism | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ (model only) |
+| Built by | [`web-ar.yml`](.github/workflows/web-ar.yml) | [`build-apk.yml`](.github/workflows/build-apk.yml) | [`ios-quicklook.yml`](.github/workflows/ios-quicklook.yml) |
 
 ---
 
@@ -112,6 +118,10 @@
 | Asset pipeline | `gltf-transform` (weld + simplify) | Cut the model from 500k to 150k triangles (26 MB to 16 MB) |
 | iOS export | **three.js `USDZExporter`** in headless **Chromium** (Playwright) | Converts the same GLB into Apple USDZ files for AR Quick Look |
 | iOS validation | **Pixar USD** (`usd-core`) | Checks packaging rules, real-world scale and grounding before publishing |
+| Web AR tracking | **8th Wall engine** (self-hosted binary, SLAM) | World tracking in iPhone Safari, which has no WebXR |
+| Web 3D | **three.js r170** + `GLTFLoader` + Meshopt + `RoomEnvironment` | PBR rendering, soft shadows, image-based lighting in the browser |
+| Web assets | `gltf-transform optimize` (Meshopt + WebP) | Web model shrunk from 16 MB to **under 1 MB** |
+| Web hosting + tests | **GitHub Pages** + **Playwright** | Every deploy is smoke-tested end to end in headless Chromium |
 
 ---
 
@@ -137,6 +147,16 @@
 | **Safari, Files, Messages or Mail** | Built-in. Nothing to install. |
 | Optional: an **A12 chip or newer** | People occlusion (iPhone XS / XR and later, including iPhone 15) |
 
+### To play in the browser
+
+| Requirement | Details |
+|---|---|
+| **iPhone** | iOS 15 or newer, in **Safari** |
+| **Android** | A recent **Chrome** on a phone with a gyroscope |
+| **Permissions** | Camera and motion & orientation (asked when you tap **Start AR**) |
+| **Connection** | About 8 MB on first load (engine + model), cached afterwards |
+| **Desktop** | Any modern browser opens the **3D preview** (no camera) |
+
 ### To build from source
 
 | Requirement | Version |
@@ -160,6 +180,26 @@
 5. **Get the poster (optional).** Download `poster.jpg` from the same release and print it on A4 or open it on a laptop or tablet screen.
 
 > **Updating:** each new release installs over the old one. Just download and install the newer APK.
+
+---
+
+## 🌐 Play in your browser (iPhone + Android)
+
+**👉 [seadmustafa.github.io/dino-rush-ar](https://seadmustafa.github.io/dino-rush-ar/)**: the full game, nothing to install.
+
+1. Open the link in **Safari** (iPhone) or **Chrome** (Android).
+2. Tap **Start AR** and **Allow** camera and motion access.
+3. Point at the floor until **✓ Ground found** shows, choose **XL / Indoor / Toy** and tap **Place T‑Rex here**.
+4. Watch it burst out, then tap the ground to make it run, or use **Roar**, **Size** and **Run**.
+5. Tap the shutter for a photo, then **Share** or press and hold to save.
+
+On a laptop, tap **"No camera? Try the 3D preview"** to play on a virtual lawn (drag to look around).
+
+| Welcome | Place | Reveal | Live | Share |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/web/1-welcome.png" width="150" alt="Web welcome screen"> | <img src="docs/screenshots/web/2-place.png" width="150" alt="Size picker with the placement ring"> | <img src="docs/screenshots/web/3-reveal.png" width="150" alt="Dinosaur bursting out"> | <img src="docs/screenshots/web/4-live.png" width="150" alt="Running with controls"> | <img src="docs/screenshots/web/5-share.png" width="150" alt="Photo with share buttons"> |
+
+<sub>Captured automatically by the CI smoke test in the 3D preview. In AR, the lawn is your camera view.</sub>
 
 ---
 
@@ -216,6 +256,16 @@ gradle :app:assembleDebug          # Gradle 8.9 + JDK 17 + Android SDK 34
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+**Web AR site**
+The [**Web AR**](.github/workflows/web-ar.yml) workflow builds the site, runs an 11-step end-to-end smoke test in headless Chromium, and deploys to GitHub Pages. Locally (Node 22):
+```bash
+cd web
+npm ci && npx playwright install chromium
+npm run build      # → dist/web
+npm test           # smoke test + screenshots in dist/web-test
+npm run serve      # http://localhost:8080 (3D preview; phones need HTTPS for the camera)
+```
+
 **iPhone files (USDZ)**
 The [**iOS AR Quick Look**](.github/workflows/ios-quicklook.yml) workflow runs whenever the model or the converter changes (or on demand from the Actions tab). It publishes a separate release `ios-vX.Y.Z-build.N`, so the APK stays the "latest" release. To build the files locally (Node 22 + Python 3):
 ```bash
@@ -257,6 +307,8 @@ flowchart LR
 flowchart LR
     M[(dino.glb<br/>150k tris)] --> A[build-apk.yml]
     M --> I[ios-quicklook.yml]
+    M --> W[web-ar.yml]
+    W -->|Meshopt + WebP · three.js · 8th Wall<br/>Playwright smoke test| P[GitHub Pages<br/>seadmustafa.github.io/dino-rush-ar]
     A -->|Gradle · AGP · Kotlin| APK[DinoRushAR.apk<br/>release v1.0.0-build.N]
     I -->|simplify 50% · three.js USDZExporter<br/>in headless Chromium| U[XL / Indoor / Toy .usdz]
     U -->|Pixar USD checks:<br/>packaging · scale · grounding| R[release ios-v1.0.0-build.N]
@@ -266,6 +318,7 @@ flowchart LR
 |---|---|---|
 | **Build APK** | Code or app assets change on `main` (docs-only changes skipped) | `DinoRushAR.apk` + `poster.jpg`, marked as the latest release |
 | **iOS AR Quick Look** | The model, the converter or its workflow changes, or run manually | Three validated `.usdz` files in an `ios-…` release |
+| **Web AR** | `web/`, app assets or its workflow change, or run manually | Tested site deployed to GitHub Pages |
 
 ### Model orientation and scale
 The GLB stands **0.836 m** tall with its feet at `y = 0` and its front facing **−Z**. Sizes are applied as `scale = targetHeight / 0.836`, and heading is `atan2(-dx, -dz)`.
@@ -279,6 +332,7 @@ dino-rush-ar/
 ├── .github/
 │   ├── workflows/build-apk.yml       # CI: build APK → GitHub Release
 │   ├── workflows/ios-quicklook.yml   # CI: GLB → USDZ → iPhone release
+│   ├── workflows/web-ar.yml          # CI: build + test + deploy web AR to Pages
 │   └── ISSUE_TEMPLATE/ · PULL_REQUEST_TEMPLATE.md · release notes
 ├── app/
 │   ├── build.gradle.kts              # SDK levels, Compose, SceneView dependency
@@ -298,6 +352,13 @@ dino-rush-ar/
 │           ├── PhotoCapture.kt       # PixelCopy → gallery
 │           ├── ShareScreen.kt        # result + share sheet
 │           └── Theme.kt              # colors, stroke icons
+├── web/                              # Web AR game (iPhone Safari + Android Chrome)
+│   ├── src/index.html · styles.css   # the six screens
+│   ├── src/main.js                   # 8th Wall + three.js setup, placement, input, photo
+│   ├── src/dino.js                   # procedural animation (port of DinoController.kt)
+│   ├── src/audio.js                  # Web Audio roar/footsteps + vibration
+│   ├── build.mjs · serve.mjs         # static build (optimizes the model) + local server
+│   └── smoke-test.mjs                # end-to-end test in headless Chromium
 ├── tools/quicklook/                  # GLB → USDZ converter for iPhone
 │   ├── convert.mjs                   # Node + Playwright driver (simplify, export 3 sizes)
 │   ├── convert.html                  # three.js USDZExporter page (runs in Chromium)
@@ -320,6 +381,10 @@ dino-rush-ar/
 | Poster isn't detected | Show the whole poster, avoid glare, keep it about 30 cm wide on screen, or switch to floor mode. |
 | The dinosaur is cut off | Use **Indoor** or **Toy**, or step back for **XL**. |
 | No occlusion | Your phone doesn't support the ARCore Depth API; everything else still works. |
+| **Web:** "Motion access is needed" | Reload and tap **Allow** for motion & orientation. On iPhone, also check **Settings › Apps › Safari › Motion & Orientation Access**. |
+| **Web:** "Camera access was blocked" | iPhone: **Settings › Apps › Safari › Camera › Allow**. Android Chrome: tap the 🔒 icon in the address bar › Permissions › Camera. |
+| **Web:** the dinosaur drifts or slides | Start in good light, move the phone slowly for a few seconds, then use the ⌖ button to re-center and place it again. |
+| **Web:** it opened inside Instagram or WhatsApp | In-app browsers often block AR. Open the link in Safari or Chrome. |
 | **iPhone:** the file downloads but there's no **AR** button | Open it from Safari's Downloads list or the **Files** app, not from a third-party browser's in-app viewer. |
 | **iPhone:** the dinosaur is too big | You opened **XL**; pinch to shrink it, or use **Indoor** or **Toy**. |
 | **iPhone:** "Move iPhone to start" doesn't go away | Point at the floor in good light and move the phone slowly from side to side. |
@@ -334,6 +399,7 @@ dino-rush-ar/
 - [ ] Camera-matched grain and motion blur post-processing
 - [ ] Multiple dinosaurs and species picker
 - [x] iPhone / iPad viewing via AR Quick Look (USDZ pipeline)
+- [x] Web AR game for iPhone Safari + Android Chrome (GitHub Pages)
 - [ ] Native iOS app with the full game (ARKit / RealityKit)
 - [ ] Release signing + Google Play listing
 
@@ -349,4 +415,5 @@ Bug reports and ideas are welcome. Please use the [issue templates](https://gith
 
 - Code: © 2026 Sead Mustafa, released under the [MIT License](LICENSE).
 - 3D model: *Tiny Planet Friends: 3D Dinosaurs*. It is used under its original license, which you should check before any commercial use.
-- Built with [ARCore](https://developers.google.com/ar), [SceneView](https://github.com/SceneView/sceneview-android) and [Filament](https://github.com/google/filament).
+- Built with [ARCore](https://developers.google.com/ar), [SceneView](https://github.com/SceneView/sceneview-android), [Filament](https://github.com/google/filament) and [three.js](https://threejs.org).
+- **Web AR engine:** the 8th Wall Distributed Engine Binary, created by **Niantic Spatial, Inc.** Copyright © 2026 Niantic Spatial, Inc. All rights reserved. It is used unmodified under the [XR Engine License Agreement](https://github.com/8thwall/engine/blob/main/LICENSE) (bundled at `external/xr/LICENSE` on the site), and is provided "as is" without warranties, as stated in that agreement. This project is not affiliated with or endorsed by Niantic Spatial.

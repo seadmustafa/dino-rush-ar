@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1210">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A T-Rex bursts out of your floor, then runs, hops and roars around you. Web AR for iPhone and Android, no app needed.">
+  <meta property="og:title" content="Dino Rush AR">
+  <meta property="og:description" content="A T-Rex bursts out of your floor, then runs, hops and roars around you. Open on your phone, no app needed.">
+  <meta property="og:image" content="./assets/og.png">
+  <title>Dino Rush AR</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <!-- 8th Wall engine (self-hosted). SLAM chunk = world tracking. -->
+  <script src="./external/xr/xr.js" async data-preload-chunks="slam"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Augmented reality view"></canvas>
+
+  <!-- 1 · Welcome -->
+  <section id="welcome" class="screen solid">
+    <header class="row between">
+      <span class="brand">DINO RUSH</span>
+      <span class="tag">AR</span>
+    </header>
+    <div class="hero" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="floor-shadow"></div>
+      <img src="./assets/dino_hero.png" alt="">
+    </div>
+    <h1>Bring a T‑Rex into your world.</h1>
+    <p class="muted">Point at the floor, watch it burst out, then make it run and roar around you.</p>
+    <div class="spacer"></div>
+    <button id="btn-start" class="btn primary" type="button" disabled>Loading…</button>
+    <button id="btn-preview" class="btn ghost" type="button">No camera? Try the 3D preview</button>
+    <p class="fine">Works in <b>Safari</b> on iPhone and <b>Chrome</b> on Android · Needs camera &amp; motion access<br>
+      AR engine: <a href="https://8thwall.org" target="_blank" rel="noopener">8th Wall</a> by Niantic Spatial ·
+      <a href="./external/xr/LICENSE" target="_blank" rel="noopener">engine license</a></p>
+  </section>
+
+  <!-- Loading / errors -->
+  <section id="loading" class="screen center hidden" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loading-text">Starting the camera…</p>
+  </section>
+  <section id="error" class="screen solid center hidden" role="alert">
+    <h2 id="error-title">AR isn't available</h2>
+    <p id="error-text" class="muted"></p>
+    <button id="btn-error-preview" class="btn primary" type="button">Open the 3D preview</button>
+    <button id="btn-error-back" class="btn ghost" type="button">Back</button>
+  </section>
+
+  <!-- AR HUD (shared top bar) -->
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <button id="btn-close" class="icon-btn" type="button" aria-label="Close AR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="status" class="pill">Move your phone slowly…</div>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path id="sound-waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+      </button>
+    </div>
+    <div id="safety" class="pill warn hidden">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/></svg>
+      Watch your surroundings
+    </div>
+    <div id="preview-badge" class="pill hidden">3D preview · no camera</div>
+  </div>
+
+  <!-- 3 · Place -->
+  <section id="place" class="sheet hidden">
+    <div class="row between baseline">
+      <h2>Choose a size</h2>
+      <span id="size-info" class="muted small">XL · 5 m tall</span>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label="Dinosaur size">
+      <button type="button" role="radio" data-size="XL" aria-checked="true">XL</button>
+      <button type="button" role="radio" data-size="INDOOR" aria-checked="false">Indoor</button>
+      <button type="button" role="radio" data-size="TOY" aria-checked="false">Toy</button>
+    </div>
+    <div id="xl-warning" class="note warn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>
+      XL is 5 m tall. Use an open space and step back about 10 m to see all of it.
+    </div>
+    <button id="btn-place" class="btn primary" type="button" disabled>Find the ground first</button>
+  </section>
+
+  <!-- 4 · Reveal -->
+  <section id="reveal" class="banner hidden">
+    <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8z"/><path d="M4 8v8M20 8v8"/></svg>Feel the rumble…</div>
+    <div class="shout">Here it comes!</div>
+    <button id="btn-skip" class="link" type="button">Skip</button>
+  </section>
+
+  <!-- 5 · Live -->
+  <section id="live" class="hidden">
+    <nav class="rail" aria-label="Dinosaur controls">
+      <button type="button" class="tool" data-tool="ROAR"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><span>Roar</span></button>
+      <button type="button" class="tool on" data-tool="PATH"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c4-1 3-7 8-8s4-6 8-7"/></svg></span><span>Path</span></button>
+      <button type="button" class="tool" data-tool="SIZE"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span id="tool-size-label">XL</span></button>
+      <button type="button" class="tool" data-tool="RUN"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></span><span>Run</span></button>
+    </nav>
+    <div class="hintrow">
+      <div id="hint" class="pill">Tap the ground: it runs to each spot</div>
+      <button id="btn-stop" class="chip hidden" type="button">Stop</button>
+    </div>
+    <div class="bottombar">
+      <span class="mode">PHOTO</span>
+      <div class="row around">
+        <span class="slot"></span>
+        <button id="btn-shutter" class="shutter" type="button" aria-label="Take photo"><span></span></button>
+        <button id="btn-recenter" class="icon-btn" type="button" aria-label="Re-center tracking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Share -->
+  <section id="share" class="screen solid hidden">
+    <header class="row between">
+      <button id="btn-share-back" class="icon-btn dark" type="button" aria-label="Back to AR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span class="muted small">Press and hold the photo to save it</span>
+      <span class="slot"></span>
+    </header>
+    <img id="shot" class="shot" alt="Your dinosaur photo">
+    <h2>Your T‑Rex shot is ready</h2>
+    <div class="row gap">
+      <button id="btn-share" class="btn primary grow" type="button">Share</button>
+      <a id="btn-download" class="btn light grow" download="dino-rush.jpg" href="#">Save</a>
+    </div>
+    <button id="btn-again" class="btn ghost" type="button">Take another</button>
+  </section>
+
+  <div id="flash" class="hidden"></div>
+</body>
+</html>

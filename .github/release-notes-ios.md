@@ -20,3 +20,6 @@ Also works from **Files**, **AirDrop**, **Messages** and **Mail**.
 **Needs:** an iPhone or iPad with iOS 13 or newer (A9 chip or later). People occlusion needs an A12 chip or newer (iPhone XS / XR and later).
 
 > This is the model-viewer version. The interactive game (burst-out reveal, running, roaring) is in the Android app.
+
+### 🌐 Play in your browser
+The full game (reveal, running, roar) also runs in **Safari on iPhone** and **Chrome on Android**, with nothing to install: https://seadmustafa.github.io/dino-rush-ar/

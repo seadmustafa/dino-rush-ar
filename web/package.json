@@ -1,0 +1,19 @@
+{
+  "name": "dino-rush-web-ar",
+  "private": true,
+  "type": "module",
+  "description": "Dino Rush AR in the browser: iPhone Safari + Android Chrome, powered by the 8th Wall engine and three.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node smoke-test.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@8thwall/engine-binary": "1.0.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.0.0",
+    "playwright": "^1.48.0"
+  }
+}

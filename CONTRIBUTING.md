@@ -28,6 +28,13 @@ gradle :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Web AR (`web/`)
+```bash
+cd web && npm ci && npx playwright install chromium
+npm run build && npm test     # must pass before a PR
+```
+Test on a real phone over HTTPS (GitHub Pages or an HTTPS tunnel). Phones block the camera on plain `http://`.
+
 ## Code style
 - Kotlin [official code style](https://kotlinlang.org/docs/coding-conventions.html) (`kotlin.code.style=official`).
 - UI in Jetpack Compose; keep per-frame AR state out of Compose state to avoid recomposing every frame (see `FrameState` in `ArScreen.kt`).
@@ -46,4 +53,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Budget: **≤ 150k triangles** and **≤ 2048 px** textures.
 - Orientation: feet at `y = 0`, facing **−Z**. Otherwise update `DinoController.MODEL_HEIGHT` and the heading math.
 - Only add assets whose license allows redistribution.
-- Changing `dino.glb` triggers **both** pipelines: the APK and the iPhone USDZ files. Check `python tools/quicklook/validate.py` passes locally.
+- Changing `dino.glb` triggers **all three** pipelines: the APK, the iPhone USDZ files and the web AR site. Check `python tools/quicklook/validate.py` passes locally.
