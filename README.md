@@ -1,20 +1,258 @@
-# Dino Rush AR (Android)
+<div align="center">
 
-Scan the Dino Rush poster (or tap the floor) and a T-Rex bursts out of the ground, then runs, hops and roars around you.
+# 🦖 Dino Rush AR
 
-- Kotlin + Jetpack Compose UI (matches the design canvas mockups)
-- ARCore via SceneView 2.2.1 (Google Filament renderer)
-- Realism: Environmental HDR light estimation, real-time shadows, depth occlusion (on depth-capable phones)
-- Procedural animation: reveal burst with camera-shake wobble, hop-run gait, breathing idle, roar head-lift
-- Sound + haptics: synced footstep thumps, roar, reveal rumble
-- Photo capture to Pictures/DinoRush + share sheet
+**Scan a poster or point at the floor, and a T‑Rex bursts out of the ground, then runs, hops and roars around you in augmented reality.**
 
-## Get the APK without installing anything
-1. Create a new GitHub repository and upload everything in this folder (including `.github/`).
-2. GitHub Actions builds it automatically (Actions tab, about 5–8 minutes).
-3. Open the repo's **Releases** page on your phone and download `DinoRushAR.apk`.
-4. Allow "Install unknown apps" for your browser when Android asks.
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0.20-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![ARCore](https://img.shields.io/badge/ARCore-Google-34A853?logo=google&logoColor=white)](https://developers.google.com/ar)
+[![SceneView](https://img.shields.io/badge/SceneView-2.2.1-0E1210)](https://github.com/SceneView/sceneview-android)
+[![Filament](https://img.shields.io/badge/Renderer-Filament%20PBR-FF5A3C)](https://github.com/google/filament)
+[![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![Gradle](https://img.shields.io/badge/Gradle-8.9%20·%20AGP%208.5-02303A?logo=gradle&logoColor=white)](https://gradle.org)
+[![Build APK](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml/badge.svg)](https://github.com/seadmustafa/dino-rush-ar/actions/workflows/build-apk.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-C6F24E)](LICENSE)
 
-Requirements: an ARCore-supported Android phone (Android 10+). Google Play Services for AR installs automatically on first launch.
+[**⬇ Download the latest APK**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) · [Install guide](#-install-on-your-phone) · [How it works](#-how-it-works)
 
-`poster.jpg` is the scan target: print it on A4 or open it on another screen.
+<img src="docs/screenshots/flow.png" alt="The six screens of Dino Rush AR: welcome, scan poster, place on floor, reveal, live AR and share" width="100%">
+
+</div>
+
+---
+
+## Contents
+
+- [Features](#-features)
+- [Screens](#-screens)
+- [Technologies used](#-technologies-used)
+- [Requirements](#-requirements)
+- [Install on your phone](#-install-on-your-phone)
+- [How to play](#-how-to-play)
+- [Build from source](#-build-from-source)
+- [How it works](#-how-it-works)
+- [Project structure](#-project-structure)
+- [Troubleshooting](#-troubleshooting)
+- [Roadmap](#-roadmap)
+- [Credits and license](#-credits-and-license)
+
+---
+
+## ✨ Features
+
+| | |
+|---|---|
+| **Two ways to start** | Scan the Dino Rush poster (image tracking) or place the dinosaur on any floor (plane detection). |
+| **Burst-out reveal** | Phone rumble, then the dinosaur pops out of the ground with an overshoot, a shake and a roar. |
+| **Three sizes** | **XL** (5 m tall), **Indoor** (1.6 m) and **Toy** (30 cm). You can switch at any time with a smooth transition. |
+| **Run anywhere** | Tap points on the ground and it runs to each one with a hopping gait, or press **Run** for a lap around you. |
+| **Feels physical** | Footstep thumps and haptics timed to each landing, louder when it's closer. Roar lifts its head. |
+| **Looks grounded** | Real-time shadows, room-matched HDR lighting, and depth occlusion so real objects and people can hide it. |
+| **Photo + share** | Captures a clean shot without the UI, saves it to *Photos › DinoRush* and opens the share menu. |
+
+---
+
+## 📱 Screens
+
+> These are the design mockups the app's UI is built from (made in the Design canvas before coding).
+> Real device screenshots will be added in [`docs/screenshots/device/`](docs/screenshots) after on-device testing.
+
+| 1 · Welcome | 2 · Scan poster | 3 · Place on floor |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/1-welcome.png" width="240" alt="Welcome screen with mode choice and Start AR button"> | <img src="docs/screenshots/2-scan-poster.png" width="240" alt="Scanning frame over the Dino Rush poster"> | <img src="docs/screenshots/3-place-on-floor.png" width="240" alt="Ground reticle, size picker and Place button"> |
+| Pick **Scan a poster** or **Place on floor**, then **Start AR**. | Fit the poster in the frame; it's detected automatically. | Choose Real / Indoor / Toy, aim the ring, tap **Place T‑Rex here**. |
+
+| 4 · Reveal | 5 · Live AR | 6 · Share |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/4-reveal.png" width="240" alt="Dinosaur bursting out of cracked ground"> | <img src="docs/screenshots/5-live-ar.png" width="240" alt="Dinosaur running along a drawn path with Roar, Path, Size and Run controls"> | <img src="docs/screenshots/6-share.png" width="240" alt="Captured result with Save and Share buttons"> |
+| Rumble, burst-out, roar. **Skip** jumps ahead. | Roar · Path · Size · Run, shutter and haptics toggle. | Share the shot or go straight back to the same dinosaur. |
+
+> ℹ️ The mockups show video recording; **version 1.0 captures photos**. Video is on the [roadmap](#-roadmap).
+
+---
+
+## 🧰 Technologies used
+
+| Layer | Technology | Why |
+|---|---|---|
+| Language | **Kotlin 2.0.20** | Modern, null-safe Android language |
+| UI | **Jetpack Compose + Material 3** | Declarative UI for the overlays, sheets and controls |
+| AR tracking | **Google ARCore** | Motion tracking, plane detection, augmented images, depth, light estimation |
+| 3D engine | **SceneView 2.2.1** (`arsceneview`) | Compose-friendly AR scene on top of ARCore |
+| Renderer | **Google Filament** | Physically based rendering, shadows, glTF 2.0 loading |
+| 3D asset | **glTF 2.0 / GLB** | PBR model with base color, normal and metallic-roughness maps |
+| Audio and haptics | `SoundPool`, `VibrationEffect` | Low-latency roar/footsteps and waveform vibration |
+| Capture | `PixelCopy` + `MediaStore` | Grabs the rendered AR frame and saves it to the gallery |
+| Build | **Gradle 8.9**, Android Gradle Plugin 8.5.2, JDK 17 | |
+| CI/CD | **GitHub Actions** | Builds the APK on every push and publishes it as a GitHub Release |
+| Asset pipeline | `gltf-transform` (weld + simplify) | Cut the model from 500k to 150k triangles (26 MB to 16 MB) |
+
+---
+
+## ✅ Requirements
+
+### To install and play
+
+| Requirement | Details |
+|---|---|
+| **Android phone that supports ARCore** | Check yours on Google's [ARCore supported devices](https://developers.google.com/ar/devices) list. |
+| **Android 10 or newer** | `minSdk 29` |
+| **Google Play Services for AR** | Installs or updates automatically on first launch (from Google Play). |
+| **Camera permission** | Asked the first time you start AR. |
+| **Space** | About 80 MB for the app. For **XL** size, an open area such as a park or a large room. |
+| Optional: a **depth-capable phone** | Enables occlusion (real objects and people hide the dinosaur). Works without it too. |
+| Optional: the **poster** | [`poster.jpg`](app/src/main/assets/poster.jpg). Print it on A4 or show it on another screen. |
+
+### To build from source
+
+| Requirement | Version |
+|---|---|
+| JDK | 17 |
+| Android SDK | Platform 34, Build-Tools 34 |
+| Gradle | 8.9 (or let Android Studio manage it) |
+| Android Studio *(optional)* | Koala (2024.1) or newer |
+| *Or nothing at all* | Push to GitHub and Actions builds the APK for you |
+
+---
+
+## 📲 Install on your phone
+
+1. **Download the APK on your phone.**
+   Open [**Releases**](https://github.com/seadmustafa/dino-rush-ar/releases/latest) in your phone's browser and tap **`DinoRushAR.apk`**.
+   *(If the repository is private, sign in to GitHub in the browser first.)*
+2. **Allow the install.** Android will say the browser can't install unknown apps. Tap **Settings**, turn on **Allow from this source**, then go back.
+3. **Install.** Tap **Install**. If Play Protect warns about an unknown developer, tap **More details**, then **Install anyway**. The APK is debug-signed and built by this repo's own GitHub Action.
+4. **Open Dino Rush AR.** On first launch, accept **Google Play Services for AR** if prompted, then allow **camera access**.
+5. **Get the poster (optional).** Download `poster.jpg` from the same release and print it on A4 or open it on a laptop or tablet screen.
+
+> **Updating:** each new release installs over the old one. Just download and install the newer APK.
+
+---
+
+## 🎮 How to play
+
+| Step | What to do |
+|---|---|
+| **Choose a mode** | *Scan a poster* or *Place on floor* on the welcome screen, then **Start AR**. |
+| **Poster mode** | Hold the phone about 1 m from the poster. Flat on the floor: the dinosaur appears on it. On a wall: it appears on the floor in front. |
+| **Floor mode** | Move the phone slowly until **Ground found** shows, pick a size, aim the ring and tap **Place T‑Rex here** (or tap the screen). |
+| **Path** | Tap spots on the ground and it runs to each one in order. **Stop** clears the queue. |
+| **Run** | It runs a lap in front of you. |
+| **Roar** | Roars once; while selected, tap anywhere to roar again. |
+| **Size** | Cycles XL, then Indoor, then Toy. |
+| **Shutter** | Takes a photo, then opens Share. **Take another** goes back to the same dinosaur. |
+| **Haptics** | Toggles vibration (bottom-right). |
+
+**Tips for the most realistic look:** good daylight, a textured floor (grass, carpet, tiles), and move the phone slowly at the start. For XL, step back about 10 m.
+
+---
+
+## 🛠 Build from source
+
+**Option A: GitHub Actions (no installs)**
+Push to `main`. The [**Build APK**](.github/workflows/build-apk.yml) workflow compiles `assembleDebug` and publishes a release `build-N` containing `DinoRushAR.apk` and `poster.jpg`. If the build fails, the log is uploaded as an artifact and pushed to the `ci-logs` branch.
+
+**Option B: Android Studio**
+1. *File › Open* the repo folder and let Gradle sync.
+2. Connect a phone with USB debugging enabled.
+3. Press ▶ **Run**.
+
+**Option C: command line**
+```bash
+gradle :app:assembleDebug          # Gradle 8.9 + JDK 17 + Android SDK 34
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## 🔬 How it works
+
+```mermaid
+flowchart LR
+    A[Welcome] -->|Scan a poster| B[Scan<br/>ARCore Augmented Images]
+    A -->|Place on floor| C[Place<br/>Plane hit-test + preview]
+    B -->|poster tracked| D[Reveal<br/>rumble · burst · roar]
+    C -->|tap / Place| D
+    D --> E[Live AR<br/>Path · Run · Roar · Size]
+    E -->|shutter| F[Share<br/>PixelCopy → MediaStore]
+    F -->|Take another| E
+```
+
+### Realism pipeline
+
+| Technique | Implementation |
+|---|---|
+| **Lighting that matches the room** | `Config.LightEstimationMode.ENVIRONMENTAL_HDR` drives the main light direction, intensity and reflections. |
+| **Contact with the ground** | Filament real-time shadows: every renderable casts and receives, and ARCore planes catch the shadow. Plane dots are only visible while placing. |
+| **Hidden behind real things** | `Config.DepthMode.AUTOMATIC` plus depth occlusion on the camera stream (on supported phones). |
+| **Stays put** | The dinosaur is attached to an ARCore `Anchor`; its position is refreshed every frame as tracking improves. |
+| **Weight and motion** | The model has no skeleton, so `DinoController` animates it procedurally: an ease-out-back burst with shake, hop height and lean scaled to body size, smooth heading turns and a breathing idle. |
+| **Sound and touch** | Footstep thump and haptic pulse on every landing, with volume and pitch based on distance and size. |
+
+### Model orientation and scale
+The GLB stands **0.836 m** tall with its feet at `y = 0` and its front facing **−Z**. Sizes are applied as `scale = targetHeight / 0.836`, and heading is `atan2(-dx, -dz)`.
+
+---
+
+## 🗂 Project structure
+
+```
+dino-rush-ar/
+├── .github/workflows/build-apk.yml   # CI: build APK → GitHub Release
+├── app/
+│   ├── build.gradle.kts              # SDK levels, Compose, SceneView dependency
+│   └── src/main/
+│       ├── AndroidManifest.xml       # Camera permission, AR required
+│       ├── assets/
+│       │   ├── models/dino.glb       # optimized T-Rex (150k tris, PBR)
+│       │   ├── poster.jpg            # augmented-image scan target (A4, 21 cm wide)
+│       │   └── dino_hero.png         # welcome-screen artwork
+│       ├── res/raw/                  # roar.wav, step.wav
+│       └── java/com/dinorush/ar/
+│           ├── MainActivity.kt       # navigation + camera permission
+│           ├── WelcomeScreen.kt      # mode picker
+│           ├── ArScreen.kt           # ARScene, session config, phases, overlays
+│           ├── DinoController.kt     # procedural animation + movement
+│           ├── Feedback.kt           # sounds + haptics
+│           ├── PhotoCapture.kt       # PixelCopy → gallery
+│           ├── ShareScreen.kt        # result + share sheet
+│           └── Theme.kt              # colors, stroke icons
+├── docs/screenshots/                 # README images
+├── build.gradle.kts · settings.gradle.kts · gradle.properties
+└── LICENSE
+```
+
+---
+
+## 🧯 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| *"App not installed"* | Uninstall any older copy first, and check that you have about 200 MB free. |
+| Install blocked | Allow **Install unknown apps** for your browser or file manager (Settings › Apps › Special access). |
+| App closes or asks for "Google Play Services for AR" | Install or update it from Google Play. Check your phone is on the [supported devices list](https://developers.google.com/ar/devices). |
+| *"Move your phone slowly"* never changes | Find more light and point at a textured surface; plain white floors and glossy tiles are hard for ARCore. |
+| Poster isn't detected | Show the whole poster, avoid glare, keep it about 30 cm wide on screen, or switch to floor mode. |
+| The dinosaur is cut off | Use **Indoor** or **Toy**, or step back for **XL**. |
+| No occlusion | Your phone doesn't support the ARCore Depth API; everything else still works. |
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Video recording (15 s clips, 9:16 for reels)
+- [ ] Skeletal run, walk and roar animations (rigged model)
+- [ ] Footprint decals and dust particles on footfalls
+- [ ] Camera-matched grain and motion blur post-processing
+- [ ] Multiple dinosaurs and species picker
+- [ ] iOS version (ARKit / RealityKit)
+- [ ] Release signing + Google Play listing
+
+---
+
+## 🙏 Credits and license
+
+- Code: © 2026 Sead Mustafa, released under the [MIT License](LICENSE).
+- 3D model: *Tiny Planet Friends: 3D Dinosaurs*. It is used under its original license, which you should check before any commercial use.
+- Built with [ARCore](https://developers.google.com/ar), [SceneView](https://github.com/SceneView/sceneview-android) and [Filament](https://github.com/google/filament).
